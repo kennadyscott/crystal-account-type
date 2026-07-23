@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300">
+  <!-- soft pink blob background, matching parent.png -->
+  <path d="M95 210 C55 170 70 95 140 75 C175 22 275 15 330 48 C400 10 495 45 505 115 C545 140 540 200 495 220 C480 255 420 268 380 252 L150 252 C115 252 95 235 95 210 Z" fill="#fbe3f4"/>
+  <!-- clouds -->
+  <path d="M60 70 q6 -14 20 -10 q4 -12 17 -9 q13 2 12 14 l6 0 q8 1 7 9 l-62 0 q-4 -1 0 -4 Z" fill="none" stroke="#f2a9dc" stroke-width="2.5"/>
+  <path d="M480 55 q7 -13 19 -9 q5 -11 16 -8 q12 3 11 13 l7 1 q7 2 5 8 l-58 0 q-4 -2 0 -5 Z" fill="#f9cfec"/>
+  <!-- ground line -->
+  <line x1="30" y1="272" x2="550" y2="272" stroke="#4a4a4a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- whiteboard on stand -->
+  <g>
+    <line x1="150" y1="272" x2="180" y2="205" stroke="#2e2e2e" stroke-width="3" stroke-linecap="round"/>
+    <line x1="255" y1="272" x2="228" y2="205" stroke="#2e2e2e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="112" y="75" width="185" height="135" rx="8" fill="#ffffff" stroke="#2e2e2e" stroke-width="3"/>
+    <rect x="124" y="87" width="161" height="111" rx="4" fill="#fdeef8"/>
+    <!-- crystal doodle -->
+    <g transform="translate(160,108)">
+      <path d="M14 0 L28 12 L14 40 L0 12 Z" fill="#e64fc3"/>
+      <path d="M14 0 L28 12 L14 18 L0 12 Z" fill="#f38ad8"/>
+    </g>
+    <!-- chart lines -->
+    <line x1="205" y1="115" x2="268" y2="115" stroke="#d50aa2" stroke-width="4" stroke-linecap="round"/>
+    <line x1="205" y1="132" x2="252" y2="132" stroke="#f2a9dc" stroke-width="4" stroke-linecap="round"/>
+    <line x1="205" y1="149" x2="262" y2="149" stroke="#f2a9dc" stroke-width="4" stroke-linecap="round"/>
+    <!-- rising arrow -->
+    <path d="M140 182 L165 168 L185 176 L212 160" fill="none" stroke="#d50aa2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M204 158 L214 159 L211 168" fill="none" stroke="#d50aa2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- teacher figure -->
+  <g>
+    <!-- pointer arm raised toward board -->
+    <path d="M362 150 C340 138 318 128 300 122" fill="none" stroke="#2e2e2e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M300 122 C318 128 340 138 362 150 C355 156 348 158 340 156 C325 150 310 138 300 122 Z" fill="#f7c9e6"/>
+    <!-- pointer stick -->
+    <line x1="302" y1="121" x2="262" y2="103" stroke="#2e2e2e" stroke-width="3" stroke-linecap="round"/>
+    <!-- hand -->
+    <circle cx="301" cy="121" r="7" fill="#fbdcc8" stroke="#2e2e2e" stroke-width="2.5"/>
+    <!-- body / shirt -->
+    <path d="M355 148 C395 148 418 172 420 210 L420 272 L344 272 L344 214 C344 180 340 156 355 148 Z" fill="#f7c9e6" stroke="#2e2e2e" stroke-width="3" stroke-linejoin="round"/>
+    <!-- skirt -->
+    <path d="M344 272 L344 240 L420 240 L420 272 Z" fill="#d50aa2"/>
+    <line x1="344" y1="240" x2="420" y2="240" stroke="#2e2e2e" stroke-width="3"/>
+    <!-- neck + head -->
+    <path d="M376 148 L376 132 L396 132 L396 148" fill="#fbdcc8" stroke="#2e2e2e" stroke-width="2.5"/>
+    <circle cx="386" cy="105" r="30" fill="#fbdcc8" stroke="#2e2e2e" stroke-width="3"/>
+    <!-- hair -->
+    <path d="M356 105 C354 78 372 68 386 68 C404 68 418 80 417 103 C417 88 410 84 400 82 C384 78 364 84 360 100 C358 106 356 110 356 105 Z" fill="#2e2e2e"/>
+    <path d="M356 102 C350 122 352 138 348 146 C356 150 362 148 366 144 C362 132 362 116 362 108 Z" fill="#2e2e2e"/>
+    <path d="M416 102 C422 122 420 138 424 146 C416 150 410 148 406 144 C410 132 410 116 410 108 Z" fill="#2e2e2e"/>
+    <!-- face -->
+    <path d="M374 104 q3 3 6 0" fill="none" stroke="#2e2e2e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M394 104 q3 3 6 0" fill="none" stroke="#2e2e2e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M380 118 q7 6 14 0" fill="none" stroke="#2e2e2e" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- far arm holding book -->
+    <path d="M414 165 C428 175 434 190 434 205" fill="none" stroke="#2e2e2e" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(414,196) rotate(-8)">
+      <rect x="0" y="0" width="44" height="30" rx="3" fill="#ffffff" stroke="#2e2e2e" stroke-width="2.5"/>
+      <line x1="22" y1="0" x2="22" y2="30" stroke="#2e2e2e" stroke-width="2"/>
+      <line x1="6" y1="9" x2="17" y2="9" stroke="#d50aa2" stroke-width="2"/>
+      <line x1="6" y1="16" x2="17" y2="16" stroke="#f2a9dc" stroke-width="2"/>
+      <line x1="27" y1="9" x2="38" y2="9" stroke="#f2a9dc" stroke-width="2"/>
+      <line x1="27" y1="16" x2="38" y2="16" stroke="#f2a9dc" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- plant, matching parent.png -->
+  <g>
+    <path d="M494 230 q-2 -26 14 -38 q2 16 -8 38 Z" fill="#d50aa2"/>
+    <path d="M502 232 q14 -20 30 -22 q-6 18 -26 26 Z" fill="#f38ad8"/>
+    <path d="M498 234 q-18 -12 -34 -8 q10 14 32 12 Z" fill="#f38ad8"/>
+    <path d="M482 240 L522 240 L516 272 L488 272 Z" fill="#f7c9e6" stroke="#2e2e2e" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

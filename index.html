@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Choose Your Account Type — Crystal Instruction</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Manrope', 'Segoe UI', sans-serif;
+    }
+
+    /* ===== Site header (matches crystalinstruction.com nav) ===== */
+    .ci-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      background: #f4f4f6;
+      border-bottom: 1px solid #ececef;
+    }
+
+    .ci-nav-inner {
+      max-width: 1775px;
+      margin: 0 auto;
+      height: 78px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ci-logo img {
+      height: 56px;
+      width: auto;
+      display: block;
+    }
+
+    .ci-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .ci-btn-login {
+      display: flex;
+      height: 44px;
+      align-items: center;
+      border-radius: 999px;
+      border: 2px solid #1a1a1a;
+      padding: 0 40px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .ci-btn-login:hover {
+      background: #f5f5f5;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    .ci-btn-signup {
+      display: flex;
+      height: 44px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0 36px;
+      background: linear-gradient(180deg, #f61bda 0%, #fa52e4 100%);
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .ci-btn-signup:hover {
+      color: #fff;
+      text-decoration: none;
+      filter: brightness(1.05);
+    }
+
+    .ci-menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .ci-menu-toggle span {
+      display: block;
+      height: 2px;
+      width: 24px;
+      background: #1a1a1a;
+    }
+
+    .ci-mobile-menu {
+      display: none;
+      overflow: hidden;
+      background: #f4f4f6;
+      padding: 0 24px;
+      max-height: 0;
+      transition: max-height 0.3s;
+    }
+
+    .ci-mobile-menu.open {
+      max-height: 140px;
+      padding-bottom: 16px;
+    }
+
+    .ci-mobile-menu a {
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 575px) {
+      .ci-nav-actions { display: none; }
+      .ci-menu-toggle { display: flex; }
+      .ci-mobile-menu { display: block; }
+    }
+
+    /* ===== Account-type chooser ===== */
+    .at-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 118px 0 40px;
+      font-family: 'Manrope', 'Segoe UI', sans-serif;
+    }
+
+    .at-title {
+      font-size: 38px;
+      font-weight: 600;
+      color: black;
+      margin-bottom: 8px;
+    }
+
+    .at-subtitle {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .at-card {
+      position: relative;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+      padding: 20px 28px;
+      border: 2px solid transparent;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .at-card:hover {
+      border-color: #f2a9dc;
+      box-shadow: 0 6px 24px rgba(213, 10, 162, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .at-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #fdeef8;
+      color: #d50aa2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .at-illustration {
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 320px;
+      height: 164px;
+      object-fit: contain;
+    }
+
+    .at-card-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #ed22bf;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .at-card-desc {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .at-for-section {
+      margin-bottom: 22px;
+    }
+
+    .at-card-border {
+      border: none;
+      border-top: 1px solid #e7e7e7;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    .at-for-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .at-for-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .at-for-item {
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .at-for-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .at-btn-primary {
+      padding: 10px;
+      background-color: #d50aa2;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      height: 48px;
+    }
+
+    .at-btn-primary:hover {
+      background-color: #e84dc1;
+      color: #fff;
+    }
+
+    .at-btn-outline {
+      height: 48px;
+      padding: 10px;
+      background-color: transparent;
+      color: #d50aa2;
+      border: 2px solid #d50aa2;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .at-btn-outline:hover {
+      background-color: #d50aa2;
+      color: #fff;
+    }
+
+    .at-footer {
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .at-footer-icon {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #888;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #888;
+      flex-shrink: 0;
+      margin-right: 6px;
+    }
+
+    .at-learn-more {
+      color: #d50aa2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .at-learn-more:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <nav class="ci-nav">
+    <div class="ci-nav-inner">
+      <a class="ci-logo" href="/"><img src="imgs/logo.png" alt="Crystal Instruction"/></a>
+      <div class="ci-nav-actions">
+        <a class="ci-btn-login" href="https://cs.cleark12.com/login">Login</a>
+        <a class="ci-btn-signup" href="#">Sign Up</a>
+      </div>
+      <button type="button" class="ci-menu-toggle" aria-label="Toggle menu" onclick="document.getElementById('ciMobileMenu').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="ci-mobile-menu" id="ciMobileMenu">
+      <a class="ci-btn-login" href="https://cs.cleark12.com/login">Login</a>
+      <a class="ci-btn-signup" href="#">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="at-page">
+    <div class="container" style="max-width: 1200px;">
+      <div class="row justify-content-center">
+        <div class="col-12 text-center mb-2">
+          <h1 class="at-title">Choose Your Account Type</h1>
+          <p class="at-subtitle">Select the option that best describes you to get started.</p>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+
+        <!-- ============ TEACHERS ============ -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="at-card d-flex flex-column align-items-center h-100">
+            <span class="at-badge">Most popular</span>
+            <img alt="Teacher at whiteboard" src="imgs/teacher.svg" width="320" height="166" class="at-illustration"/>
+            <h2 class="at-card-title">Teachers</h2>
+            <p class="at-card-desc text-center">Create lessons, teach, and respond <br/> to your students' needs.</p>
+            <hr class="at-card-border"/>
+            <div class="at-for-section w-100">
+              <p class="at-for-label">For:</p>
+              <ul class="at-for-list list-unstyled">
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><rect x="2" y="4" width="18" height="14" rx="2" stroke="#d50aa2" stroke-width="1.5" fill="none"></rect><line x1="2" y1="10" x2="20" y2="10" stroke="#d50aa2" stroke-width="1.5"></line><line x1="24" y1="4" x2="24" y2="18" stroke="#d50aa2" stroke-width="1.5"></line><circle cx="22" cy="22" r="4" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><line x1="22" y1="19" x2="22" y2="22" stroke="#d50aa2" stroke-width="1.2"></line><line x1="22" y1="22" x2="24" y2="24" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>Classroom Teachers</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="14" cy="9" r="5" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M6 24 C6 18 22 18 22 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><circle cx="21" cy="12" r="3" stroke="#d50aa2" stroke-width="1.2" fill="none"></circle><line x1="21" y1="15" x2="21" y2="19" stroke="#d50aa2" stroke-width="1.2"></line><line x1="19" y1="17" x2="23" y2="17" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>Instructional Coaches</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="14" cy="9" r="5" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M5 24 C5 18 23 18 23 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><path d="M22 12 l1.2 2.4 2.6 0.4 -1.9 1.9 0.4 2.6 -2.3 -1.2 -2.3 1.2 0.4 -2.6 -1.9 -1.9 2.6 -0.4 Z" stroke="#d50aa2" stroke-width="1.2" fill="none" stroke-linejoin="round"></path></svg>
+                  <span>Interventionists</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><path d="M14 7 C11 5 7 5 4 6 L4 22 C7 21 11 21 14 23 C17 21 21 21 24 22 L24 6 C21 5 17 5 14 7 Z" stroke="#d50aa2" stroke-width="1.5" fill="none" stroke-linejoin="round"></path><line x1="14" y1="7" x2="14" y2="23" stroke="#d50aa2" stroke-width="1.5"></line></svg>
+                  <span>Tutors</span>
+                </li>
+              </ul>
+            </div>
+            <a href="signup.html" class="at-btn-primary btn btn-block mt-auto d-flex align-items-center justify-content-center">Continue</a>
+          </div>
+        </div>
+
+        <!-- ============ SCHOOLS & DISTRICTS ============ -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="at-card d-flex flex-column align-items-center h-100">
+            <img alt="School building" src="imgs/school.png" width="320" height="164" class="at-illustration"/>
+            <h2 class="at-card-title">Schools &amp; Districts</h2>
+            <p class="at-card-desc text-center">Implement Crystal Instruction across <br/> classrooms, campuses, and districts.</p>
+            <hr class="at-card-border"/>
+            <div class="at-for-section w-100">
+              <p class="at-for-label">For:</p>
+              <ul class="at-for-list list-unstyled">
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="14" cy="9" r="5" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M4 24 C4 18 24 18 24 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><rect x="20" y="14" width="8" height="6" rx="1" stroke="#d50aa2" stroke-width="1.2" fill="none"></rect><line x1="22" y1="17" x2="26" y2="17" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>Campus Administrators</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="10" cy="10" r="4" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><circle cx="20" cy="10" r="4" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M2 24 C2 18 18 18 18 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><path d="M18 20 C18 16 28 16 28 22" stroke="#d50aa2" stroke-width="1.5" fill="none"></path></svg>
+                  <span>District Leaders</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><rect x="6" y="4" width="16" height="20" rx="2" stroke="#d50aa2" stroke-width="1.5" fill="none"></rect><path d="M10 4 L10 2 L18 2 L18 4" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><line x1="10" y1="10" x2="18" y2="10" stroke="#d50aa2" stroke-width="1.2"></line><line x1="10" y1="14" x2="18" y2="14" stroke="#d50aa2" stroke-width="1.2"></line><line x1="10" y1="18" x2="15" y2="18" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>Curriculum Directors</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><rect x="4" y="10" width="20" height="14" rx="1" stroke="#d50aa2" stroke-width="1.5" fill="none"></rect><path d="M4 10 L14 4 L24 10" stroke="#d50aa2" stroke-width="1.5" fill="none" stroke-linejoin="round"></path><rect x="12" y="17" width="4" height="7" stroke="#d50aa2" stroke-width="1.2" fill="none"></rect><line x1="8" y1="14" x2="8" y2="16" stroke="#d50aa2" stroke-width="1.2"></line><line x1="20" y1="14" x2="20" y2="16" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>Education Service Centers</span>
+                </li>
+              </ul>
+            </div>
+            <a href="signup.html" class="at-btn-outline btn btn-block mt-auto d-flex align-items-center justify-content-center">Continue</a>
+          </div>
+        </div>
+
+        <!-- ============ PARENTS & GUARDIANS ============ -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="at-card d-flex flex-column align-items-center h-100">
+            <img alt="Family learning together" src="imgs/parent.png" width="320" height="164" class="at-illustration"/>
+            <h2 class="at-card-title">Parents &amp; Guardians</h2>
+            <p class="at-card-desc text-center">Support your child's learning <br/> at home.</p>
+            <hr class="at-card-border"/>
+            <div class="at-for-section w-100">
+              <p class="at-for-label">For:</p>
+              <ul class="at-for-list list-unstyled">
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="14" cy="9" r="5" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M5 24 C5 18 23 18 23 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path></svg>
+                  <span>Parents</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><circle cx="14" cy="9" r="5" stroke="#d50aa2" stroke-width="1.5" fill="none"></circle><path d="M5 24 C5 18 23 18 23 24" stroke="#d50aa2" stroke-width="1.5" fill="none"></path></svg>
+                  <span>Guardians</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><path d="M4 14 L14 5 L24 14" stroke="#d50aa2" stroke-width="1.5" fill="none"></path><rect x="8" y="14" width="12" height="10" rx="1" stroke="#d50aa2" stroke-width="1.5" fill="none"></rect><rect x="12" y="18" width="4" height="6" rx="1" stroke="#d50aa2" stroke-width="1.2" fill="none"></rect></svg>
+                  <span>Homeschool Families</span>
+                </li>
+                <li class="at-for-item d-flex align-items-center">
+                  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="at-for-icon"><rect x="4" y="4" width="20" height="20" rx="2" stroke="#d50aa2" stroke-width="1.5" fill="none"></rect><line x1="14" y1="4" x2="14" y2="24" stroke="#d50aa2" stroke-width="1.5"></line><line x1="4" y1="9" x2="14" y2="9" stroke="#d50aa2" stroke-width="1.2"></line><line x1="4" y1="14" x2="14" y2="14" stroke="#d50aa2" stroke-width="1.2"></line><line x1="4" y1="19" x2="14" y2="19" stroke="#d50aa2" stroke-width="1.2"></line></svg>
+                  <span>At-Home Learning</span>
+                </li>
+              </ul>
+            </div>
+            <a href="signup.html" class="at-btn-outline btn btn-block mt-auto d-flex align-items-center justify-content-center">Continue</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="at-footer d-flex justify-content-center align-items-center">
+            <div class="at-footer-icon">?</div>
+            <span>Not sure which option is right for you?</span>
+            <a href="#" class="at-learn-more ml-1">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
