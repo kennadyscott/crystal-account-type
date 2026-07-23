@@ -356,7 +356,7 @@
     <div class="container" style="max-width: 960px;">
       <h1 class="su-title">Sign Up</h1>
 
-      <form class="su-card" onsubmit="event.preventDefault(); window.location.href='payment.html';">
+      <form class="su-card" onsubmit="event.preventDefault(); this.querySelector('.su-next').textContent='\u2192 Continues to existing payment screen';">
 
         <div class="row">
           <div class="col-md-6 su-field">
@@ -371,9 +371,30 @@
 
         <div class="row">
           <div class="col-md-6 su-field">
-            <label for="email">School Email</label>
+            <label for="district">Texas District</label>
+            <select class="su-select" id="district" onchange="this.classList.toggle('has-value', !!this.value)">
+              <option value="">Select District</option>
+              <option>Dallas ISD</option>
+              <option>Houston ISD</option>
+              <option>Austin ISD</option>
+            </select>
+          </div>
+          <div class="col-md-6 su-field">
+            <label for="school">Texas School</label>
+            <select class="su-select" id="school" onchange="this.classList.toggle('has-value', !!this.value)">
+              <option value="">Select School</option>
+              <option>Dallas Mavs Elementary</option>
+              <option>Longhorn Elementary</option>
+            </select>
+            <p class="su-help">Not listed? <a href="#">Add your school</a></p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 su-field">
+            <label for="email">Your District Provided Email Address</label>
             <input class="su-input" id="email" type="email" autocomplete="email"/>
-            <p class="su-note">Elementary teachers &amp; admins only — use your school email for your district.</p>
+            <p class="su-note">Elementary teachers &amp; admins only — only district provided email accepted.</p>
           </div>
           <div class="col-md-6 su-field">
             <label>Role</label>
@@ -391,36 +412,6 @@
                 <span class="su-pill-body">Teacher</span>
               </label>
             </div>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-4 su-field">
-            <label for="state">State</label>
-            <select class="su-select" id="state" onchange="this.classList.toggle('has-value', !!this.value)">
-              <option value="">Select State</option>
-              <option>Texas</option>
-              <option>Ohio</option>
-              <option>Georgia</option>
-            </select>
-          </div>
-          <div class="col-md-4 su-field">
-            <label for="district">District</label>
-            <select class="su-select" id="district" onchange="this.classList.toggle('has-value', !!this.value)">
-              <option value="">Select District</option>
-              <option>Dallas ISD</option>
-              <option>Houston ISD</option>
-              <option>Austin ISD</option>
-            </select>
-          </div>
-          <div class="col-md-4 su-field">
-            <label for="school">School</label>
-            <select class="su-select" id="school" onchange="this.classList.toggle('has-value', !!this.value)">
-              <option value="">Select School</option>
-              <option>Dallas Mavs Elementary</option>
-              <option>Longhorn Elementary</option>
-            </select>
-            <p class="su-help">Not listed? <a href="#">Add your school</a></p>
           </div>
         </div>
 
